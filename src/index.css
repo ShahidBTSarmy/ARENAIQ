@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Space+Grotesk:wght@700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#E0E5EC] text-[#4A5568] antialiased selection:bg-[#7F9CF5] selection:text-white;
+  }
+}
+
+.clay-card {
+  @apply bg-[#E0E5EC] rounded-[32px];
+  box-shadow: 10px 10px 20px #BEC3C9,
+             -10px -10px 20px #FFFFFF,
+             inset 2px 2px 5px rgba(255,255,255,0.7),
+             inset -3px -3px 7px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.clay-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 15px 15px 25px #BEC3C9,
+             -15px -15px 25px #FFFFFF,
+             inset 2px 2px 5px rgba(255,255,255,0.7),
+             inset -3px -3px 7px rgba(0,0,0,0.05);
+}
+
+.clay-btn {
+  @apply bg-[#E0E5EC] text-[#2D3748] font-display font-bold uppercase tracking-widest rounded-full px-8 py-4 flex items-center justify-center gap-2;
+  box-shadow: 8px 8px 16px #BEC3C9,
+             -8px -8px 16px #FFFFFF,
+             inset 2px 2px 5px rgba(255,255,255,0.8),
+             inset -2px -2px 5px rgba(0,0,0,0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.clay-btn:active {
+  box-shadow: inset 6px 6px 12px #BEC3C9,
+              inset -6px -6px 12px #FFFFFF;
+  transform: scale(0.98);
+}
+
+.clay-blue {
+  @apply bg-[#90CDF4] text-[#2A4365] rounded-[32px];
+  box-shadow: 8px 8px 16px #7AAED0,
+             -8px -8px 16px #A6EBFF,
+             inset 2px 2px 5px rgba(255,255,255,0.6),
+             inset -3px -3px 7px rgba(0,0,0,0.1);
+}
+
+.clay-green {
+  @apply bg-[#9AE6B4] text-[#22543D] rounded-[32px];
+  box-shadow: 8px 8px 16px #83C499,
+             -8px -8px 16px #B1FFCF,
+             inset 2px 2px 5px rgba(255,255,255,0.6),
+             inset -3px -3px 7px rgba(0,0,0,0.1);
+}
+
+.clay-pink {
+  @apply bg-[#FBB6CE] text-[#702459] rounded-[32px];
+  box-shadow: 8px 8px 16px #D59BAF,
+             -8px -8px 16px #FFD1ED,
+             inset 2px 2px 5px rgba(255,255,255,0.6),
+             inset -3px -3px 7px rgba(0,0,0,0.1);
+}
+
+.clay-yellow {
+  @apply bg-[#FAF089] text-[#744210] rounded-[32px];
+  box-shadow: 8px 8px 16px #D5CC74,
+             -8px -8px 16px #FFFF9E,
+             inset 2px 2px 5px rgba(255,255,255,0.6),
+             inset -3px -3px 7px rgba(0,0,0,0.1);
+}
+
+.clay-purple {
+  @apply bg-[#D6BCFA] text-[#44337A] rounded-[32px];
+  box-shadow: 8px 8px 16px #B6A0D5,
+             -8px -8px 16px #F6D8FF,
+             inset 2px 2px 5px rgba(255,255,255,0.6),
+             inset -3px -3px 7px rgba(0,0,0,0.1);
+}
+
+.text-clay-accent {
+  @apply text-[#7F9CF5];
+}
+
