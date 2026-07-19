@@ -52,7 +52,8 @@ export default function Layout() {
       {/* Sidebar (Desktop) */}
       <AnimatePresence>
         {sidebarOpen && (
-          <motion.div
+          <motion.nav
+            aria-label="Main Navigation"
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 280, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
@@ -65,13 +66,13 @@ export default function Layout() {
                 </div>
                 <span className="font-display font-black text-[#2A4365] tracking-tight text-xl">ARENA_IQ</span>
               </div>
-              <button onClick={() => setSidebarOpen(false)} className="text-[#4A5568] hover:text-[#2A4365] p-2 rounded-full clay-card hover:scale-95 transition-transform">
+              <button aria-label="Close Sidebar" onClick={() => setSidebarOpen(false)} className="text-[#4A5568] hover:text-[#2A4365] p-2 rounded-full clay-card hover:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-blue-500">
                 <X className="w-4 h-4" />
               </button>
             </div>
             
             <div className="flex-1 overflow-y-auto py-4 px-3 custom-scrollbar space-y-1">
-              <Link to="/" className="flex items-center gap-2 px-4 py-3 rounded-2xl hover:bg-white/30 transition-colors text-[#4A5568] mb-4">
+              <Link to="/" className="flex items-center gap-2 px-4 py-3 rounded-2xl hover:bg-white/30 transition-colors text-[#4A5568] mb-4 focus-visible:ring-2 focus-visible:ring-blue-500">
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm font-bold tracking-wide">EXIT PORTAL</span>
               </Link>
@@ -84,7 +85,7 @@ export default function Layout() {
                     <Link 
                       key={link.path}
                       to={link.path} 
-                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${isActive ? 'clay-card text-[#2A4365] font-bold' : 'hover:bg-white/40 text-[#4A5568] hover:translate-x-1 font-medium'}`}
+                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl transition-all focus-visible:ring-2 focus-visible:ring-blue-500 ${isActive ? 'clay-card text-[#2A4365] font-bold' : 'hover:bg-white/40 text-[#4A5568] hover:translate-x-1 font-medium'}`}
                     >
                       <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#7F9CF5]' : 'opacity-50'}`} />
                       <span className="text-sm">{link.label}</span>
@@ -96,7 +97,7 @@ export default function Layout() {
               <div className="px-4 text-xs font-bold text-[#718096] uppercase tracking-widest mb-2 mt-8">System</div>
               <div className="space-y-2">
                 {['Network Health', 'Node Config', 'Audit Logs'].map((item, i) => (
-                  <a key={i} href="#" className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/40 transition-all hover:translate-x-1 text-[#4A5568] font-medium">
+                  <a key={i} href="#" className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/40 transition-all hover:translate-x-1 text-[#4A5568] font-medium focus-visible:ring-2 focus-visible:ring-blue-500">
                     <ChevronRight className="w-4 h-4 opacity-50" />
                     <span className="text-sm">{item}</span>
                   </a>
@@ -114,17 +115,17 @@ export default function Layout() {
                 <span className="text-[#3182CE]">14ms</span>
               </div>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative z-10">
+      <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative z-10">
         
         {/* Toggle Sidebar Button for Desktop */}
         <div className="hidden md:flex absolute top-4 left-4 z-40">
           {!sidebarOpen && (
-            <button onClick={() => setSidebarOpen(true)} className="p-3 clay-card rounded-full text-[#4A5568] hover:scale-95 transition-transform">
+            <button aria-label="Open Sidebar" onClick={() => setSidebarOpen(true)} className="p-3 clay-card rounded-full text-[#4A5568] hover:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-blue-500">
               <Menu className="w-5 h-5" />
             </button>
           )}
@@ -133,10 +134,10 @@ export default function Layout() {
         <div className="flex-1 overflow-y-auto pb-16 md:pb-0 flex flex-col relative h-full">
           <Outlet />
         </div>
-      </div>
+      </main>
 
       {/* Floating AI Assistant (Desktop & Mobile) */}
-      <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50">
+      <aside className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50">
         <AnimatePresence>
           {isAssistantOpen && (
             <motion.div
@@ -144,6 +145,8 @@ export default function Layout() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.9 }}
               className="absolute bottom-20 right-0 w-80 md:w-96 clay-card rounded-3xl overflow-hidden flex flex-col mb-4"
+              role="dialog"
+              aria-label="AI Assistant Chat"
             >
               <div className="bg-white/30 border-b border-white/40 p-4 flex justify-between items-center">
                 <div className="flex items-center gap-3">
@@ -152,7 +155,7 @@ export default function Layout() {
                   </div>
                   <span className="text-sm font-black text-[#2D3748] tracking-widest uppercase">Arena Assistant</span>
                 </div>
-                <button onClick={() => setIsAssistantOpen(false)} className="text-[#718096] hover:text-[#2D3748] w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/40 transition-colors">
+                <button aria-label="Close Assistant" onClick={() => setIsAssistantOpen(false)} className="text-[#718096] hover:text-[#2D3748] w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/40 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -166,9 +169,10 @@ export default function Layout() {
                   <input 
                     type="text" 
                     placeholder="Ask ArenaIQ..." 
-                    className="w-full clay-card rounded-full px-5 py-3 text-sm text-[#2D3748] focus:outline-none transition-all placeholder:text-[#A0AEC0] font-bold"
+                    aria-label="Message Input"
+                    className="w-full clay-card rounded-full px-5 py-3 text-sm text-[#2D3748] focus:outline-none transition-all placeholder:text-[#A0AEC0] font-bold focus-visible:ring-2 focus-visible:ring-blue-500"
                   />
-                  <button className="absolute right-2 top-2 w-8 h-8 rounded-full clay-blue flex items-center justify-center hover:scale-95 transition-transform">
+                  <button aria-label="Send Message" className="absolute right-2 top-2 w-8 h-8 rounded-full clay-blue flex items-center justify-center hover:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-blue-500">
                     <ArrowRight className="w-4 h-4 text-[#2A4365]" />
                   </button>
                 </div>
@@ -178,24 +182,26 @@ export default function Layout() {
         </AnimatePresence>
 
         <motion.button
+          aria-label="Toggle AI Assistant"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsAssistantOpen(!isAssistantOpen)}
-          className="w-14 h-14 bg-[#E0E5EC] rounded-full flex items-center justify-center shadow-[8px_8px_16px_#BEC3C9,-8px_-8px_16px_#FFFFFF] hover:shadow-[inset_6px_6px_12px_#BEC3C9,inset_-6px_-6px_12px_#FFFFFF] transition-all z-50 relative text-[#7F9CF5]"
+          className="w-14 h-14 bg-[#E0E5EC] rounded-full flex items-center justify-center shadow-[8px_8px_16px_#BEC3C9,-8px_-8px_16px_#FFFFFF] hover:shadow-[inset_6px_6px_12px_#BEC3C9,inset_-6px_-6px_12px_#FFFFFF] transition-all z-50 relative text-[#7F9CF5] focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <MessageSquare className="w-6 h-6" />
         </motion.button>
-      </div>
+      </aside>
 
       {/* Mobile Bottom Navigation */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 h-20 bg-[#E0E5EC]/80 backdrop-blur-xl border-t border-white/50 flex items-center justify-around px-2 z-40 pb-safe shadow-[0_-10px_20px_rgba(190,195,201,0.3)]">
+      <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-0 left-0 right-0 h-20 bg-[#E0E5EC]/80 backdrop-blur-xl border-t border-white/50 flex items-center justify-around px-2 z-40 pb-safe shadow-[0_-10px_20px_rgba(190,195,201,0.3)]">
         {mobileNavItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
             <Link 
               key={item.path} 
               to={item.path}
-              className={`flex flex-col items-center justify-center w-16 h-full transition-all ${isActive ? 'text-[#7F9CF5] -translate-y-1' : 'text-[#A0AEC0] hover:text-[#718096]'}`}
+              aria-label={item.label}
+              className={`flex flex-col items-center justify-center w-16 h-full transition-all focus-visible:ring-2 focus-visible:ring-blue-500 ${isActive ? 'text-[#7F9CF5] -translate-y-1' : 'text-[#A0AEC0] hover:text-[#718096]'}`}
             >
               <div className={`p-2 rounded-2xl mb-1 ${isActive ? 'clay-card' : ''}`}>
                 <item.icon className="w-5 h-5" />
@@ -204,7 +210,7 @@ export default function Layout() {
             </Link>
           );
         })}
-      </div>
+      </nav>
     </div>
   );
 }

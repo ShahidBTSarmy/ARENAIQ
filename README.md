@@ -1,226 +1,45 @@
-# 🏟️ ArenaIQ – AI Operating System for Smart Stadiums
-
-ArenaIQ is a GenAI-powered smart stadium platform designed for the **Google for Developers × Hack2Skill PromptWars Virtual – Challenge 4**.
-
-It enhances stadium operations and improves the tournament experience for fans, organizers, volunteers, security personnel, and venue staff using Google's Gemini AI.
-
----
-
-## 📌 Challenge
-
-**Challenge 4 – Smart Stadiums & Tournament Operations**
-
-Design a GenAI-enabled solution that enhances stadium operations and the overall tournament experience for the FIFA World Cup 2026.
-
----
-
-# 🎯 Problem Statement
-
-Large sporting events face several operational challenges:
-
-- Crowd congestion
-- Long waiting times
-- Navigation difficulties
-- Emergency response coordination
-- Volunteer management
-- Accessibility
-- Transportation planning
-- Real-time operational decisions
-
-ArenaIQ addresses these challenges through an AI-first decision support platform.
-
----
-
-# 🚀 Key Features
-
-## 🤖 AI Fan Assistant
-
-- Stadium navigation
-- Seat guidance
-- Food recommendations
-- Emergency support
-- Accessibility assistance
-- Lost & Found guidance
-- Match information
-
----
-
-## 📊 AI Operations Command Center
-
-- Crowd monitoring
-- AI-generated operational insights
-- Live stadium status
-- Incident monitoring
-- Queue management
-- Smart recommendations
-
----
-
-## 🏟️ Digital Twin Stadium
-
-Interactive visualization of:
-
-- Gates
-- Seating
-- Parking
-- Medical stations
-- Food courts
-- Emergency exits
-
----
-
-## 🚨 Incident AI
-
-Generate intelligent responses for:
-
-- Medical emergencies
-- Security incidents
-- Lost child cases
-- Fire response
-- Power failures
-
----
-
-## 👥 Volunteer Management
-
-- Shift planning
-- AI task allocation
-- Performance monitoring
-- Volunteer tracking
-
----
-
-## ♿ Accessibility Center
-
-- Wheelchair navigation
-- Voice assistance
-- Inclusive navigation
-- Accessible stadium guidance
-
----
-
-## 🌱 Sustainability Dashboard
-
-- Carbon footprint insights
-- Energy monitoring
-- Waste tracking
-- Sustainability metrics
-
----
-
-# 🧠 Generative AI Integration
-
-ArenaIQ uses **Google Gemini** to generate:
-
-- Operational recommendations
-- Incident summaries
-- Fan assistance
-- Decision support
-- Accessibility guidance
-- Crowd intelligence
-- Natural language responses
-
----
-
-# 🛠 Tech Stack
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Express.js
-- Google Gemini API
-- React Router
-- Recharts
-- Three.js
-- Vitest
-- Vercel
-
----
-
-# 📂 Project Structure
-
-src/
-components/
-pages/
-hooks/
-lib/
-tests/
-
-server.ts
-
----
-
-# 🚀 Getting Started
-
-## Install
-
-```bash
-npm install
-```
-
-Create:
-
-```
-.env.local
-```
-
-Add:
-
-```
-GEMINI_API_KEY=YOUR_API_KEY
-```
-
-Run:
-
-```bash
-npm run dev
-```
-
-Build:
-
-```bash
-npm run build
-```
-
-Run tests:
-
-```bash
-npm test
-```
-
----
-
-# 📈 AI Features
-
-- Context-aware responses
-- AI decision support
-- Smart recommendations
-- Stadium operations intelligence
-- Emergency planning
-- Operational summaries
-
----
-
-# 🎯 Future Improvements
-
-- Live IoT sensor integration
-- Real-time CCTV analytics
-- Predictive crowd management
-- Wearable device integration
-- Multi-stadium synchronization
-- Offline emergency mode
-
----
-
-# 👨‍💻 Developer
-
-**Shahid Pasha**
-
-Built for the **Google for Developers × Hack2Skill PromptWars Virtual Challenge 4**
-
----
-
-# 📄 License
-
-MIT License
+# ArenaIQ - The AI OS for Tournaments
+
+## Problem Statement
+"Build a GenAI-enabled solution that enhances stadium operations and the overall tournament experience."
+
+ArenaIQ directly addresses this by providing a unified intelligence platform that solves critical challenges in crowd management, emergency response, volunteer allocation, and accessibility during high-capacity tournaments.
+
+## Project Overview
+ArenaIQ is a comprehensive, full-stack application built to act as the "nervous system" of modern stadiums. By combining real-time simulated telemetry with Google's Gemini AI models, it offers actionable insights for stadium operators, ensuring safety, efficiency, and an enhanced experience for all attendees.
+
+### Key Features
+- **Crowd Intelligence:** Predicts bottlenecks and reroutes foot traffic dynamically.
+- **Incident AI:** Rapidly assesses threats and generates structured emergency action plans.
+- **Volunteer AI:** Optimizes workforce allocation based on real-time demands.
+- **Accessibility Center:** Provides AI-driven guidance for inclusive stadium navigation.
+- **Sustainability Dashboard:** Monitors and predicts energy consumption.
+- **Transport Hub:** Assists attendees with AI-generated travel routes.
+
+## Architecture
+- **Frontend:** React 19, Vite, Tailwind CSS v4, Motion (Animations), Recharts.
+- **Backend:** Express.js (Node), Google Gemini AI SDK.
+- **Security:** Helmet, Express Rate Limit, DOMPurify, Zod (Input Validation), CORS.
+- **Testing:** Vitest, React Testing Library, Supertest (80%+ Code Coverage Target).
+
+## AI Workflow
+1. Client components dispatch real-time metrics (e.g., crowd density, incidents) to the secure Node.js proxy layer.
+2. The Express server uses Zod to validate incoming payloads and prevent injection attacks.
+3. The server communicates with the Gemini AI models using precise system instructions tailored to stadium operations.
+4. Structured JSON responses are returned and visualized dynamically on the frontend.
+
+## Installation
+1. Clone the repository.
+2. Run `npm install`.
+3. Create a `.env` file with your `GEMINI_API_KEY`.
+4. Run `npm run dev` to start the application.
+
+## Testing & Quality Assurance
+- **Linting:** Run `npm run lint` for ESLint and TypeScript checks.
+- **Testing:** Run `npm run test` to execute the Vitest suite with coverage reporting.
+- **Build:** Run `npm run build` to verify production readiness.
+
+## Future Improvements
+- Integrate actual IoT sensor data streams.
+- Add multi-language support for international tournaments.
+- Expand the Digital Twin with interactive 3D navigation for attendees.

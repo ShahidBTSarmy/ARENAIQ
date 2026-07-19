@@ -109,6 +109,9 @@ export default function Dashboard() {
                 whileTap={{ scale: 0.95 }}
                 key={i}
                 className="clay-card p-5 relative overflow-hidden group cursor-pointer flex flex-col justify-between h-40"
+                role="button"
+                tabIndex={0}
+                aria-label={`${kpi.label} KPI: ${kpi.value}, Trend: ${kpi.trend}`}
               >
                 <div className="flex justify-between items-start">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center ${kpi.color} mb-2`}>
@@ -196,6 +199,9 @@ export default function Dashboard() {
                     transition={{ delay: 0.6 + i * 0.1 }}
                     whileHover={{ scale: 1.02 }}
                     className={`p-4 rounded-3xl ${rec.colorClass} flex flex-col gap-2 cursor-pointer`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View details for recommendation: ${rec.msg}`}
                   >
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-2">
@@ -204,7 +210,7 @@ export default function Dashboard() {
                         </div>
                         <span className="text-xs font-black opacity-70">{rec.time}</span>
                       </div>
-                      <button className="text-[10px] font-black bg-white/40 px-3 py-1.5 rounded-full hover:bg-white/60 transition-colors uppercase tracking-widest">
+                      <button aria-label="Take action" className="text-[10px] font-black bg-white/40 px-3 py-1.5 rounded-full hover:bg-white/60 transition-colors uppercase tracking-widest">
                         Action
                       </button>
                     </div>
@@ -299,6 +305,9 @@ export default function Dashboard() {
                       animate={isHot ? { y: [0, -4, 0] } : {}}
                       transition={isHot ? { duration: 2, repeat: Infinity } : {}}
                       className={`${colorClass} flex flex-col items-center justify-center rounded-2xl cursor-pointer`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Sector ${i+1} status: ${isHot ? 'Critical' : isWarm ? 'Warning' : 'Normal'}`}
                     >
                       <span className={`text-xs md:text-sm font-black ${textColor}`}>SEC {i+1}</span>
                       {isHot && <div className="w-2 h-2 rounded-full bg-[#D53F8C] mt-1 animate-ping"></div>}

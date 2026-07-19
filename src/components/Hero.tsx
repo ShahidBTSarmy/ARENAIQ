@@ -36,16 +36,16 @@ export default function Hero() {
           className="text-6xl md:text-8xl lg:text-[120px] font-display font-black tracking-tighter mb-6 leading-[0.85] text-[#2D3748] uppercase"
         >
           THE AI OS <br className="hidden md:block" />
-          <span className="text-clay-accent">POWERING</span> STADIUMS
+          <span className="text-clay-accent">FOR TOURNAMENTS</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-xl md:text-2xl text-[#4A5568] font-bold max-w-2xl mx-auto mb-10 clay-card p-6"
+          className="text-xl md:text-2xl text-[#4A5568] font-bold max-w-4xl mx-auto mb-10 clay-card p-6"
         >
-          Unify crowd intelligence, energy operations, and predictive security into a single, massive platform.
+          A unified GenAI-enabled platform optimizing Crowd Management, Volunteer Coordination, Accessibility, Smart Transport, and real-time Emergency Response.
         </motion.p>
 
         <motion.div
@@ -54,11 +54,11 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           className="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
-          <button className="clay-btn text-lg w-full sm:w-auto">
-            Deploy ArenaIQ <ArrowRight className="w-6 h-6" />
+          <button aria-label="Deploy ArenaIQ" className="clay-btn text-lg w-full sm:w-auto">
+            Deploy Operations <ArrowRight className="w-6 h-6" />
           </button>
-          <button className="clay-btn clay-blue text-lg w-full sm:w-auto">
-            View Architecture
+          <button aria-label="View Architecture" className="clay-btn clay-blue text-lg w-full sm:w-auto">
+            View Capabilities
           </button>
         </motion.div>
       </div>

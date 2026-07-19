@@ -135,10 +135,11 @@ export default function Login() {
                     
                     <form onSubmit={handleLogin} className="space-y-6">
                       <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-widest text-[#4A5568] pl-4">Email Address</label>
+                        <label htmlFor="reset-email" className="text-xs font-bold uppercase tracking-widest text-[#4A5568] pl-4">Email Address</label>
                         <div className="relative">
                           <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#A0AEC0]" />
                           <input 
+                            id="reset-email"
                             type="email" 
                             required
                             className="w-full bg-[#E0E5EC] rounded-full py-4 pl-12 pr-4 text-[#2D3748] font-medium shadow-[inset_6px_6px_12px_#BEC3C9,inset_-6px_-6px_12px_#FFFFFF] focus:outline-none focus:ring-2 focus:ring-clay-accent transition-shadow"
@@ -170,10 +171,11 @@ export default function Login() {
 
                     <form onSubmit={handleLogin} className="space-y-6">
                       <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-widest text-[#4A5568] pl-4">Email Address</label>
+                        <label htmlFor="login-email" className="text-xs font-bold uppercase tracking-widest text-[#4A5568] pl-4">Email Address</label>
                         <div className="relative">
                           <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#A0AEC0]" />
                           <input 
+                            id="login-email"
                             type="email" 
                             required
                             className="w-full bg-[#E0E5EC] rounded-full py-4 pl-12 pr-4 text-[#2D3748] font-medium shadow-[inset_6px_6px_12px_#BEC3C9,inset_-6px_-6px_12px_#FFFFFF] focus:outline-none focus:ring-2 focus:ring-clay-accent transition-shadow"
